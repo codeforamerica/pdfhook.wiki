@@ -1,6 +1,10 @@
 # What is pdfhook?
 
-PDFHook is a library that turns PDFs into APIs. To try it out right now you can use our current deployment of this located at https://pdfhook.herokuapp.com/. You can visit that page to try it out. To programmatically hook into pdfhook, you can make HTTP requests to interface with pdfhook.
+PDFHook is a library that turns interactive PDFs into APIs. To try it out right now you can use our current deployment of this located at https://pdfhook.herokuapp.com/. You can visit that page to try it out. To programmatically hook into pdfhook, you can make HTTP requests to interface with pdfhook.
+
+## Making an interactive PDF
+
+Before you start, you must turn your PDF into an interactive PDF. Instructions can be found [here](#).
 
 ## Curl
 

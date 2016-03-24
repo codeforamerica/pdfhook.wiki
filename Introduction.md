@@ -4,7 +4,7 @@ PDFHook is a library that turns PDFs into APIs. To try it out right now you can 
 
 ## Curl
 
-To get the fields of a PDF (It's using the sample pdf from this repository)
+To get the fields of a PDF: (**NOTE**: `data/sample_pdfs/sample_form.pdf` is part of the repository. Replace that path with your PDF if you want to use a different one)
     
     curl -H "Accept: application/json" -X POST https://pdfhook.herokuapp.com -F file=@data/sample_pdfs/sample_form.pdf
 
@@ -46,7 +46,7 @@ returns something like
       "url": "https://pdfhook.herokuapp.com/15/"
     }
 
-Then you can fill out this pdf by doing something like this. **Note**: the URL comes from the `url` field in the previous response
+Then you can fill out this pdf by doing something like this. (**NOTE**: the URL `https://pdfhook.herokuapp.com/15/` comes from the `url` field in the previous response. Replace it with the response you got when running the first command).
 
     curl -H "Content-Type: application/json" -X POST --data '{"Address 1 Text Box":"test"}' https://pdfhook.herokuapp.com/15/ > test.pdf
 

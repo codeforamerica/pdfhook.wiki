@@ -1,0 +1,55 @@
+# What is pdfhook?
+
+PDFHook is a library that turns PDFs into APIs. To try it out right now you can use our current deployment of this located at https://pdfhook.herokuapp.com/. You can visit that page to try it out. To programmatically hook into pdfhook, you can make HTTP requests to interface with pdfhook
+
+## Curl
+
+To get the fields of a PDF (It's using the sample pdf from this repository)
+    
+    curl -H "Accept: application/json" -X POST https://pdfhook.herokuapp.com -F file=@data/sample_pdfs/sample_form.pdf
+
+returns something like
+    
+    {
+      "added_on": "2016-03-24T03:31:28.634346+00:00",
+      "fields": [
+        {
+          "name": "Address 1 Text Box",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "name": "Address 2 Text Box",
+          "type": "text",
+          "value": ""
+        },
+        ....
+        {
+          "name": "Language 5 Check Box",
+          "options": [
+            "Off",
+            "Yes"
+          ],
+          "type": "button",
+          "value": "Off"
+        },
+        {
+          "name": "Postcode Text Box",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "id": 15,
+      "latest_post": null,
+      "original_pdf_title": "sample_form.pdf",
+      "post_count": 0,
+      "url": "https://pdfhook.herokuapp.com/15/"
+    }
+
+Then you can fill out this pdf by doing something like this. **Note**: the URL comes from the `url` field in the previous response
+
+    curl -H "Content-Type: application/json" -X POST --data '{"Address 1 Text Box":"test"}' https://pdfhook.herokuapp.com/15/ > test.pdf
+
+Which will save the filled out PDF in `test.pdf`. You can view it with the following.
+
+    open test.pdf
